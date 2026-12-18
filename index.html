@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Connect | Student Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #3867f4;
+    --dark: #172554;
+    --text: #475569;
+    --bg: #f5f7ff;
+    --card: #ffffff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+    transition: 0.3s;
+}
+
+body.dark {
+    --bg: #101827;
+    --card: #1e293b;
+    --dark: #f1f5f9;
+    --text: #cbd5e1;
+}
+
+/* NAVBAR */
+
+header {
+    background: var(--card);
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.theme-btn {
+    background: var(--bg);
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.contact-btn {
+    background: var(--primary);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+}
+
+/* HERO */
+
+.hero {
+    padding: 90px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.tag {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p.description {
+    color: var(--text);
+    line-height: 1.9;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.outline-btn {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px #3867f430;
+}
+
+/* STATS */
+
+.stats {
+    padding: 25px 7%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-box {
+    background: var(--card);
+    padding: 27px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.stat-box h2 {
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.stat-box p {
+    color: var(--text);
+    margin-top: 8px;
+}
+
+/* GENERAL SECTIONS */
+
+section.content {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-title p:last-child {
+    color: var(--text);
+}
+
+/* SEARCH */
+
+.search-box {
+    max-width: 500px;
+    margin: 0 auto 35px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid #dbe3f2;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: var(--card);
+    color: var(--dark);
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+}
+
+/* CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #00000008;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #3867f420;
+}
+
+.card h3 {
+    margin: 18px 0 12px;
+}
+
+.card p {
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.card small {
+    display: block;
+    color: var(--primary);
+    margin-top: 18px;
+}
+
+.label {
+    background: #dbeafe;
+    color: #2563eb;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.label.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.label.orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.event-icon {
+    font-size: 40px;
+}
+
+.events-section {
+    background: #eaf0ff;
+}
+
+body.dark .events-section {
+    background: #17243a;
+}
+
+.register-btn {
+    background: var(--primary);
+    color: white;
+    padding: 10px 17px;
+    border-radius: 7px;
+    margin-top: 18px;
+}
+
+/* CLUBS */
+
+.club-icon {
+    font-size: 42px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    margin: 40px 7%;
+    background: linear-gradient(120deg, #2452d9, #7395ff);
+    padding: 65px 25px;
+    text-align: center;
+    border-radius: 20px;
+    color: white;
+}
+
+.contact-section h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-section p {
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 7%;
+    background: var(--card);
+    text-align: center;
+}
+
+footer h2 span {
+    color: var(--primary);
+}
+
+footer p {
+    color: var(--text);
+    margin-top: 12px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-box {
+    background: var(--card);
+    color: var(--dark);
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.submit-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.cancel-btn {
+    background: #e2e8f0;
+    color: #172554;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 550px) {
+    .card-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .contact-section h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="navbar">
+
+    <div class="logo">
+        Campus<span>Connect.</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#clubs">Clubs</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+        <a href="#contact" class="contact-btn">Contact</a>
+    </div>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div>
+        <p class="tag">YOUR CAMPUS, YOUR COMMUNITY</p>
+
+        <h1>
+            Connect. Learn.<br>
+            <span>Grow Together.</span>
+        </h1>
+
+        <p class="description">
+            Welcome to Campus Connect! Discover college events,
+            explore student clubs, stay updated with announcements
+            and connect with your campus community.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#events" class="primary-btn">Explore Events</a>
+            <a href="#notices" class="outline-btn">View Notices</a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img
+        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900"
+        alt="College Students">
+    </div>
+
+</section>
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+    <div class="stat-box">
+        <h2>500+</h2>
+        <p>Students</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>20+</h2>
+        <p>Events</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>10+</h2>
+        <p>Clubs</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>50+</h2>
+        <p>Activities</p>
+    </div>
+
+</div>
+
+<!-- ANNOUNCEMENTS -->
+
+<section class="content" id="notices">
+
+    <div class="section-title">
+        <p class="tag">LATEST UPDATES</p>
+        <h2>Campus Announcements</h2>
+        <p>Never miss important college updates.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+        type="text"
+        id="noticeSearch"
+        placeholder="Search announcements..."
+        oninput="searchCards('noticeSearch','noticeCards')">
+    </div>
+
+    <div class="card-grid" id="noticeCards">
+
+        <div class="card">
+            <span class="label">Important</span>
+            <h3>Semester Examination</h3>
+            <p>Students are requested to check the examination schedule.</p>
+            <small>December 20, 2026</small>
+        </div>
+
+        <div class="card">
+            <span class="label green">Workshop</span>
+            <h3>Web Development Workshop</h3>
+            <p>Join our workshop and explore modern web technologies.</p>
+            <small>December 22, 2026</small>
+        </div>
+
+        <div class="card">
+            <span class="label orange">General</span>
+            <h3>College Cultural Day</h3>
+            <p>Get ready to participate in our annual cultural celebration.</p>
+            <small>December 28, 2026</small>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EVENTS -->
+
+<section class="content events-section" id="events">
+
+    <div class="section-title">
+        <p class="tag">PARTICIPATE & EXPLORE</p>
+        <h2>Upcoming Events</h2>
+        <p>Learn new skills and discover new opportunities.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+        type="text"
+        id="eventSearch"
+        placeholder="Search events..."
+        oninput="searchCards('eventSearch','eventCards')">
+    </div>
+
+    <div class="card-grid" id="eventCards">
+
+        <div class="card">
+            <div class="event-icon">💻</div>
+            <h3>Tech Symposium</h3>
+            <p>Technical competitions and project presentations.</p>
+            <small>January 05, 2027</small>
+            <button class="register-btn" onclick="openModal('Tech Symposium')">
+                Register Now
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="event-icon">🚀</div>
+            <h3>Hackathon</h3>
+            <p>Build innovative solutions with your team.</p>
+            <small>January 10, 2027</small>
+            <button class="register-btn" onclick="openModal('Hackathon')">
+                Register Now
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="event-icon">🎨</div>
+            <h3>Cultural Fest</h3>
+            <p>Showcase your talents and creativity.</p>
+            <small>January 15, 2027</small>
+            <button class="register-btn" onclick="openModal('Cultural Fest')">
+                Register Now
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLUBS -->
+
+<section class="content" id="clubs">
+
+    <div class="section-title">
+        <p class="tag">FIND YOUR COMMUNITY</p>
+        <h2>Explore Student Clubs</h2>
+        <p>Connect with people who share your interests.</p>
+    </div>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <div class="club-icon">🌐</div>
+            <h3>GDG Club</h3>
+            <p>Explore Google technologies and innovations.</p>
+        </div>
+
+        <div class="card">
+            <div class="club-icon">👨‍💻</div>
+            <h3>Coding Club</h3>
+            <p>Practice programming and solve coding challenges.</p>
+        </div>
+
+        <div class="card">
+            <div class="club-icon">🤖</div>
+            <h3>Robotics Club</h3>
+            <p>Discover robotics, automation and technology.</p>
+        </div>
+
+        <div class="card">
+            <div class="club-icon">🎨</div>
+            <h3>Creative Club</h3>
+            <p>Explore art, design and creative activities.</p>
+        </div>
+
+        <div class="card">
+            <div class="club-icon">📸</div>
+            <h3>Photography Club</h3>
+            <p>Capture moments and develop photography skills.</p>
+        </div>
+
+        <div class="card">
+            <div class="club-icon">🎤</div>
+            <h3>Literary Club</h3>
+            <p>Improve communication and presentation skills.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+    <h2>Be Part of Our Campus Community!</h2>
+
+    <p>
+        Stay connected. Stay updated.
+        Make every campus moment count.
+    </p>
+
+    <a href="mailto:campusconnect@example.com" class="outline-btn"
+    style="background:white;color:#2452d9;border:none;">
+        Contact Us
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Campus<span>Connect.</span></h2>
+
+    <p>Connecting Students, Creating Opportunities.</p>
+
+    <p>© 2026 Campus Connect. All Rights Reserved.</p>
+
+</footer>
+
+<!-- REGISTRATION MODAL -->
+
+<div class="modal" id="registrationModal">
+
+    <div class="modal-box">
+
+        <h2>Event Registration</h2>
+
+        <p id="selectedEvent"></p>
+
+        <form id="registrationForm">
+
+            <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name"
+            required>
+
+            <input
+            type="email"
+            id="studentEmail"
+            placeholder="Enter your email"
+            required>
+
+            <input
+            type="text"
+            id="studentDepartment"
+            placeholder="Enter your department"
+            required>
+
+            <div class="modal-buttons">
+
+                <button type="submit" class="submit-btn">
+                    Submit
+                </button>
+
+                <button type="button" class="cancel-btn"
+                onclick="closeModal()">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// DARK MODE
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    localStorage.setItem("campusTheme", isDark ? "dark" : "light");
+
+    document.querySelector(".theme-btn").textContent =
+        isDark ? "☀️" : "🌙";
+}
+
+if (localStorage.getItem("campusTheme") === "dark") {
+    document.body.classList.add("dark");
+    document.querySelector(".theme-btn").textContent = "☀️";
+}
+
+
+// SEARCH FUNCTION
+
+function searchCards(inputId, containerId) {
+
+    const searchValue =
+        document.getElementById(inputId).value.toLowerCase();
+
+    const cards = document
+        .getElementById(containerId)
+        .querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        card.style.display =
+            text.includes(searchValue) ? "block" : "none";
+
+    });
+}
+
+
+// EVENT REGISTRATION
+
+let currentEvent = "";
+
+function openModal(eventName) {
+
+    currentEvent = eventName;
+
+    document.getElementById("selectedEvent").textContent =
+        "Selected Event: " + eventName;
+
+    document.getElementById("registrationModal").style.display =
+        "flex";
+}
+
+function closeModal() {
+
+    document.getElementById("registrationModal").style.display =
+        "none";
+}
+
+
+// SAVE REGISTRATION
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value;
+    const email = document.getElementById("studentEmail").value;
+    const department = document.getElementById("studentDepartment").value;
+
+    const registration = {
+        name: name,
+        email: email,
+        department: department,
+        event: currentEvent,
+        date: new Date().toLocaleDateString()
+    };
+
+    let registrations =
+        JSON.parse(localStorage.getItem("campusRegistrations")) || [];
+
+    registrations.push(registration);
+
+    localStorage.setItem(
+        "campusRegistrations",
+        JSON.stringify(registrations)
+    );
+
+    alert("Registration submitted successfully!");
+
+    this.reset();
+    closeModal();
+
+});
+
+
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+
+document.getElementById("registrationModal")
+.addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeModal();
+    }
+
+});
+
+
+// CONSOLE MESSAGE
+
+console.log("Campus Connect Loaded Successfully!");
+
+</script>
+
+</body>
+</html>
